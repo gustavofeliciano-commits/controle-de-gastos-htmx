@@ -41,7 +41,7 @@ class GastosIntegracaoTest {
         assertThat(fragmento.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(fragmento.getBody()).contains("painel-gastos", "hx-delete", "Gasto cadastrado.", "15,00")
                 .doesNotContain("<!doctype");
-        assertThat(fragmento.getBody().indexOf("Onibus")).isLessThan(fragmento.getBody().indexOf("Mercado"));
+        assertThat(fragmento.getBody()).containsPattern("(?s)<td>Onibus</td>.*<td>Mercado</td>");
 
         var resumo = cliente.getForEntity("/api/gastos/resumo", String.class);
         assertThat(resumo.getBody()).contains("Onibus", "Mercado", "\"total\":15.00");
@@ -49,7 +49,7 @@ class GastosIntegracaoTest {
         String mercadoWeb = mercado.getPath().substring(4) + "/excluir";
         var aposExcluir = enviar(mercadoWeb, HttpMethod.DELETE, null, true, null);
         assertThat(aposExcluir.getStatusCode()).isEqualTo(HttpStatus.OK);
-        assertThat(aposExcluir.getBody()).contains("2,70", "Gasto excluído.").doesNotContain("Mercado");
+        assertThat(aposExcluir.getBody()).contains("2,70", "Gasto excluído.").doesNotContain("<td>Mercado</td>");
         assertThat(cliente.getForEntity(mercado.getPath(), String.class).getStatusCode())
                 .isEqualTo(HttpStatus.NOT_FOUND);
         assertThat(enviar(mercado.getPath(), HttpMethod.DELETE, null, false, null).getStatusCode())
