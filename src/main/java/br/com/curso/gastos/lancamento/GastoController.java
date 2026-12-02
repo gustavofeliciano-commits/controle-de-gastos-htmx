@@ -81,7 +81,6 @@ public class GastoController {
         var moeda = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("pt-BR"));
         model.addAttribute("gastos", resumo.gastos());
         model.addAttribute("total", moeda.format(resumo.total()));
-        model.addAttribute("moeda", moeda);
     }
 
     private DadosGasto novoFormulario() {
